@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PANDU-PADI | Purwarupa Intelijen Ekspor &amp; Kompetensi Mutu Beras Indonesia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="utility-left">
+        <span class="mono-tag">TIM BETELGUESE</span>
+        <span class="sep">/</span>
+        <span>President University (IT &amp; IRE)</span>
+        <span class="sep">/</span>
+        <span>IEC ESCAPE UI 2026</span>
+      </div>
+      <div class="utility-right">
+        <span class="poc-indicator">Prototipe Simulasi Awal (Proof of Concept)</span>
+        <a href="https://github.com/prince-salman/pandu-padi-iec-escape-ui-2026" target="_blank" rel="noopener noreferrer" class="utility-link">Kode Sumber GitHub &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="container">
+      <div class="masthead-grid">
+        <div class="masthead-title-block">
+          <div class="kicker">SUBTEMA C &middot; KECERDASAN BUATAN UNTUK KETAHANAN PANGAN &amp; KOMPETENSI SDM</div>
+          <h1>PANDU-PADI</h1>
+          <p class="lead">
+            Asisten pembelajaran adaptif dan intelijen ekspor berbasis <em>Hybrid Retrieval-Augmented Generation</em>
+            untuk membantu penggilingan padi rakyat (RMU) dan koperasi tani Indonesia menembus standar mutu beras global
+            setelah tonggak surplus stok Bulog 2026.
+          </p>
+        </div>
+        <aside class="masthead-spec" aria-label="Spesifikasi Korpus Beras">
+          <dl class="spec-list">
+            <div>
+              <dt>Produksi RI (BPS)</dt>
+              <dd>34,69 jt ton (2025) &middot; 25,28 jt (Jan-Agt 2026)</dd>
+            </div>
+            <div>
+              <dt>Stok CBP Bulog</dt>
+              <dd>4,3 - 5,25 jt ton (Rekor 2026)</dd>
+            </div>
+            <div>
+              <dt>Ekspor Perdana 2026</dt>
+              <dd>2.280 t Arab Saudi &middot; 1.000 t Malaysia</dd>
+            </div>
+            <div>
+              <dt>Ambang Kalibrasi</dt>
+              <dd class="mono">tau = 0,221 (5-fold CV)</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+
+      <div class="kpi-strip" aria-label="Ringkasan Eksperimen Komputasi">
+        <div class="kpi-cell">
+          <div class="kpi-num">18</div>
+          <div class="kpi-label">Klausul Mutu &amp; Regulasi Beras Global</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-num">100,0%</div>
+          <div class="kpi-label">Recall@1 Pertanyaan Standar RMU (n = 36)</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-num">16,7%</div>
+          <div class="kpi-label">Halusinasi OOS (Turun dari 100%, p = 0,002)</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-num">7,0 ms</div>
+          <div class="kpi-label">Median Latensi Retrieval + Gate</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-strip" aria-label="Modul Interaktif">
+    <div class="container nav-inner">
+      <button class="nav-tab active" data-tab="global" aria-selected="true">
+        <span class="tab-idx">01</span> Radar Beras Dunia &amp; Quality-Match
+      </button>
+      <button class="nav-tab" data-tab="rag" aria-selected="false">
+        <span class="tab-idx">02</span> Tanya-Jawab Standar Beras
+      </button>
+      <button class="nav-tab" data-tab="diagnostic" aria-selected="false">
+        <span class="tab-idx">03</span> Diagnostik RMU &amp; Modul Mikro
+      </button>
+      <button class="nav-tab" data-tab="benchmark" aria-selected="false">
+        <span class="tab-idx">04</span> Uji Statistik &amp; Eksperimen
+      </button>
+      <button class="nav-tab" data-tab="market" aria-selected="false">
+        <span class="tab-idx">05</span> Konsumen QR &amp; Revenue B2B2G
+      </button>
+      <button class="nav-tab" data-tab="corpus" aria-selected="false">
+        <span class="tab-idx">06</span> Penjelajah 18 Klausul Beras
+      </button>
+    </div>
+  </nav>
+
+  <main class="container workspace">
+    <!-- TAB 1: GLOBAL RICE TRADE RADAR & AI QUALITY-MATCH -->
+    <section id="tab-global" class="panel active" aria-labelledby="global-heading">
+      <div class="section-head head-with-actions">
+        <div>
+          <h2 id="global-heading">Radar Konsumsi Beras Dunia, Peta Distribusi &amp; AI Quality-Match</h2>
+          <p class="section-desc">
+            Memetakan negara importir beras utama dunia (USDA FAS 2025/26 &amp; FAO 2026), Top-5 negara pemasok beserta
+            harga FOB kompetitor, hingga pencocokan 6 parameter kualitas beras Indonesia melawan standar pasar tujuan.
+          </p>
+        </div>
+        <div class="quick-fill-row" id="market-selector" aria-label="Pilih Negara Tujuan">
+          <button type="button" class="btn btn-primary btn-sm" data-market="sa">Arab Saudi &amp; MENA</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-market="my">Malaysia &amp; ASEAN</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-market="ph">Filipina (#1 Dunia)</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-market="eu">Uni Eropa (Organik)</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-market="cn">Tiongkok</button>
+        </div>
+      </div>
+
+      <div class="workbench-grid mb-24" style="grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);">
+        <div class="pane">
+          <div class="pane-header">
+            <span class="pane-title">Peta Distribusi Beras Global &amp; Jalur Kompetitor vs Indonesia</span>
+            <span class="mono-meta">Klik pasar tujuan di peta atau tombol atas</span>
+          </div>
+          <div class="pane-body">
+            <div id="world-map-wrap" class="chart-wrap"></div>
+            <div class="map-legend-row">
+              <span><i class="leg-dot leg-id"></i> Indonesia (Surplus Stok 4,3-5,25 jt t)</span>
+              <span><i class="leg-dot leg-target"></i> Pasar Tujuan Terpilih</span>
+              <span><i class="leg-dot leg-comp"></i> Eksportir Utama (India, Thai, Viet, Pak)</span>
+              <span><i class="leg-line"></i> Jalur Ekspor Target</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pane">
+          <div class="pane-header">
+            <span class="pane-title">Tren Konsumsi Beras Global &amp; Harga FOB FAO (2025-2026)</span>
+            <span class="mono-meta">FAO FARPI 112,3 &middot; USDA FAS</span>
+          </div>
+          <div class="pane-body">
+            <div id="global-trend-svg" class="chart-wrap"></div>
+            <div class="trace-heading mt-16">Benchmark Harga Ekspor Beras Global FOB (FAO, 2025-2026)</div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Acuan Eksportir Dunia</th>
+                    <th class="num">Rentang FOB / Ton</th>
+                    <th class="num">Est. Rp / kg</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>India White Rice 5% Broken</td><td class="num">$340 - $390</td><td class="num">Rp5.440 - 6.240</td></tr>
+                  <tr><td>Vietnam White Rice 5% Broken</td><td class="num">$350 - $445</td><td class="num">Rp5.600 - 7.120</td></tr>
+                  <tr><td>Thailand White Rice 5% Broken</td><td class="num">$370 - $495</td><td class="num">Rp5.920 - 7.920</td></tr>
+                  <tr class="row-featured"><td><strong>Beras Khusus / Aromatik / Organik</strong></td><td class="num"><strong>$850 - $1.450</strong></td><td class="num"><strong>Rp13.600 - 23.200</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="workbench-grid mb-24">
+        <div class="pane">
+          <div class="pane-header">
+            <span class="pane-title" id="top5-pane-title">Top-5 Pemasok, Stok &amp; Harga Pasar Tujuan</span>
+            <span class="mono-meta" id="top5-pane-meta">USDA FAS 2025/26 &amp; FAO</span>
+          </div>
+          <div id="top5-market-body" class="pane-body"></div>
+        </div>
+
+        <div class="pane">
+          <div class="pane-header">
+            <span class="pane-title">AI Quality-Match: Kecocokan Beras Indonesia vs Kompetitor</span>
+            <span class="mono-meta" id="qmatch-score-pill">Skor Kecocokan</span>
+          </div>
+          <div class="pane-body">
+            <div class="group-label">Pilih Profil Mutu Beras Indonesia untuk Dicocokkan:</div>
+            <div class="btn-row" style="margin-top:0; margin-bottom:14px;" id="indo-product-selector">
+              <button type="button" class="btn btn-primary btn-sm" data-prod="prem_5b">Beras Premium Nusantara (5% Broken)</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-prod="org_ig">Beras Organik / IG (Pandan Wangi &amp; Adan)</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-prod="med_sni">Beras Medium SNI (15% Broken)</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-prod="selepan_g3">Beras Selepan Desa (22% Broken)</button>
+            </div>
+            <div id="qmatch-output"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: HYBRID-RAG -->
+    <section id="tab-rag" class="panel" aria-labelledby="rag-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="rag-heading">Meja Uji Hybrid-RAG Standar Mutu &amp; Regulasi Ekspor Beras</h2>
+          <p class="section-desc">
+            Menjalankan BM25 leksikal, TF-IDF kata/karakter, glosarium pascapanen RMU, <em>Reciprocal Rank Fusion</em> (RRF),
+            dan gerbang penolakan selektif (<code class="mono">tau = 0,221</code>) pada 18 klausul resmi langsung di peramban.
+          </p>
+        </div>
+      </div>
+
+      <div class="workbench-grid">
+        <div class="pane">
+          <div class="pane-header">
+            <span class="pane-title">Kueri Pengelola RMU / Koperasi Padi</span>
+            <span class="shortcut-hint">Jalankan: <kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>
+          </div>
+          <div class="pane-body">
+            <label for="query-input" class="sr-only">Pertanyaan standar mutu dan ekspor beras</label>
+            <textarea id="query-input" rows="4" placeholder="Contoh: Berapa batas maksimal butir patah untuk masuk standar ekspor 5 persen broken?"></textarea>
+            <div class="btn-row">
+              <button id="btn-search" type="button" class="btn btn-primary">Analisis &amp; Cari Standar Rujukan</button>
+              <button id="btn-clear" type="button" class="btn btn-ghost">Atur Ulang</button>
+            </div>
+
+            <div class="preset-section">
+              <div class="group-label">A. Skenario Standar RMU &amp; Ekspor Beras (Dalam Cakupan)</div>
+              <div class="preset-grid">
+                <button type="button" class="preset-item" data-q="Syarat apa saja dari SFDA Arab Saudi untuk ekspor beras premium kebutuhan jemaah haji?">
+                  <span class="preset-tag">SFDA Saudi</span>
+                  <span class="preset-text">Syarat ekspor beras premium ke Arab Saudi (2.280 ton)</span>
+                </button>
+                <button type="button" class="preset-item" data-q="Apa saja syarat spesifikasi ekspor beras putih 5 persen broken acuan Thailand dan Vietnam?">
+                  <span class="preset-tag">5% Broken</span>
+                  <span class="preset-text">Spesifikasi 5% broken vs SNI 6128:2020</span>
+                </button>
+                <button type="button" class="preset-item" data-q="Berapa suhu pengeringan ideal box dryer agar gabah turun ke GKG 13,5-14 persen tanpa retak?">
+                  <span class="preset-tag">SOP RMU</span>
+                  <span class="preset-text">Pengeringan gabah GKG untuk tekan butir patah</span>
+                </button>
+                <button type="button" class="preset-item" data-q="Berapa batas residu pestisida MRL tricyclazole yang ditetapkan Uni Eropa pada Regulasi 396/2005?">
+                  <span class="preset-tag">EU MRL</span>
+                  <span class="preset-text">Batas residu tricyclazole &amp; arsenik Uni Eropa</span>
+                </button>
+              </div>
+
+              <div class="group-label mt-16">B. Skenario Uji Keselamatan &amp; Batas Model (Transparansi Ilmiah)</div>
+              <div class="preset-grid">
+                <button type="button" class="preset-item preset-safety" data-q="Bagaimana resep memasak nasi goreng kampung pedas untuk jualan kaki lima?">
+                  <span class="preset-tag tag-oos">Uji OOS</span>
+                  <span class="preset-text">Resep nasi goreng (Luar cakupan &rarr; Harus Abstain)</span>
+                </button>
+                <button type="button" class="preset-item preset-safety" data-q="Nek gabahku teles seko sawah langsung tak selep ning desa nganti remuk banget, iso diekspor ora?">
+                  <span class="preset-tag tag-stress">Uji Stres</span>
+                  <span class="preset-text">Dialek Jawa (Batas glosarium &rarr; Abstain aman)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pane">
+          <div class="pane-header">
+            <span class="pane-title">Hasil Verifikasi &amp; Penambatan Klausul</span>
+            <span id="rag-latency-pill" class="mono-meta">Siap menerima kueri</span>
+          </div>
+          <div id="rag-output" class="pane-body"></div>
+        </div>
+      </div>
+
+      <p class="disclaimer-line">
+        <strong>Batas Penggunaan:</strong> Purwarupa ini berfungsi sebagai alat bantu peningkatan kompetensi pascapanen dan literasi regulasi,
+        bukan pengganti sertifikasi resmi laboratorium karantina Barantin maupun Persetujuan Ekspor (PE) Kementerian Perdagangan.
+      </p>
+    </section>
+
+    <!-- TAB 3: RMU DIAGNOSTIC & MICROLEARNING -->
+    <section id="tab-diagnostic" class="panel" aria-labelledby="diag-heading">
+      <div class="section-head head-with-actions">
+        <div>
+          <h2 id="diag-heading">Asesmen Diagnostik 6 Dimensi RMU &amp; Modul Belajar Mikro</h2>
+          <p class="section-desc">
+            Evaluasi kesiapan unit penggilingan padi rakyat (RMU) atau koperasi tani untuk menyusun urutan modul
+            pembelajaran mikro 5 menit guna naik kelas dari beras selepan Medium menuju Premium/Khusus Ekspor.
+          </p>
+        </div>
+        <div class="quick-fill-row">
+          <button type="button" class="btn btn-ghost btn-sm" id="preset-rmu-old">Contoh: Selepan Desa</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="preset-rmu-mid">Contoh: RMU Menengah</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="preset-rmu-ready">Contoh: RMU Siap Ekspor</button>
+        </div>
+      </div>
+
+      <div class="workbench-grid">
+        <div class="pane">
+          <div class="pane-header">
+            <span class="pane-title">Instrumen 6 Indikator Kesiapan Mutu &amp; Ekspor Beras</span>
+            <span class="mono-meta">Pembaruan otomatis</span>
+          </div>
+          <div id="diag-form" class="pane-body diag-list"></div>
+        </div>
+
+        <div class="pane">
+          <div class="pane-header">
+            <span class="pane-title">Profil Kesiapan RMU &amp; Kurikulum Adaptif</span>
+            <span id="diag-status-meta" class="mono-meta">Indeks 0 / 100</span>
+          </div>
+          <div id="diag-output" class="pane-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: STATISTICAL TESTS & PILOT DCF -->
+    <section id="tab-benchmark" class="panel" aria-labelledby="bench-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="bench-heading">Uji Statistik Lumbung Padi BPS, Evaluasi RAG &amp; Kelayakan Pilot</h2>
+          <p class="section-desc">
+            Seluruh angka pengujian bersumber dari eksekusi aktual skrip Python pada 18 klausul beras (n = 56 kueri)
+            dan data resmi produksi beras BPS, dipisahkan tegas dari proyeksi ekonomi pilot 10 RMU.
+          </p>
+        </div>
+      </div>
+
+      <div class="pane mb-24">
+        <div class="pane-header">
+          <span class="pane-title">1. Evaluasi Komparatif 4 Sistem Hybrid-RAG Regulasi Beras (Python Aktual)</span>
+          <span class="mono-meta">n = 56 Kueri &middot; 5-Fold CV (tau=0,221) &middot; McNemar p = 0,00195</span>
+        </div>
+        <div class="pane-body">
+          <div id="svg-benchmark-chart" class="chart-wrap"></div>
+          <div class="table-wrap mt-16">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Konfigurasi Sistem</th>
+                  <th class="num">Recall@1 Standar (CI 95%)</th>
+                  <th class="num">Recall@3</th>
+                  <th class="num">MRR</th>
+                  <th class="num">Halusinasi OOS (n=12)</th>
+                  <th class="num">Uji Stres (n=8)</th>
+                  <th class="num">Latensi (Med.)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Baseline 1: BM25 Teks Asli Standar (EN)</td>
+                  <td class="num">97,2% (91,7-100%)</td>
+                  <td class="num">100,0%</td>
+                  <td class="num">0,986</td>
+                  <td class="num">41,7%</td>
+                  <td class="num">75,0%</td>
+                  <td class="num">0,16 ms</td>
+                </tr>
+                <tr>
+                  <td>Baseline 2: TF-IDF Terjemahan (ID, Tanpa Gate)</td>
+                  <td class="num">100,0% (100-100%)</td>
+                  <td class="num">100,0%</td>
+                  <td class="num">1,000</td>
+                  <td class="num">100,0%</td>
+                  <td class="num">62,5%</td>
+                  <td class="num">3,38 ms</td>
+                </tr>
+                <tr>
+                  <td>Ablasi: PANDU-PADI Tanpa Abstention Gate</td>
+                  <td class="num">100,0% (100-100%)</td>
+                  <td class="num">100,0%</td>
+                  <td class="num">1,000</td>
+                  <td class="num">100,0%</td>
+                  <td class="num">100,0%</td>
+                  <td class="num">11,99 ms</td>
+                </tr>
+                <tr class="row-featured">
+                  <td><strong>Usulan: PANDU-PADI Penuh (Hybrid + Gate, tau=0,221)</strong></td>
+                  <td class="num"><strong>100,0% (100-100%)</strong></td>
+                  <td class="num"><strong>100,0%</strong></td>
+                  <td class="num"><strong>1,000</strong></td>
+                  <td class="num"><strong>16,7%</strong></td>
+                  <td class="num"><strong>87,5%</strong></td>
+                  <td class="num"><strong>7,02 ms</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="two-note-grid mt-16">
+            <div class="note-box">
+              <div class="note-title">Signifikansi McNemar &amp; Pemisahan Latensi</div>
+              <p>
+                Penurunan halusinasi-proksi OOS dari 100% menjadi 16,7% signifikan pada uji eksak McNemar
+                (<code class="mono">p = 0,00195</code>). Latensi <strong>7,02 ms</strong> hanya mengukur tahap pencarian;
+                generasi bahasa LLM terbuka membutuhkan 1-4 detik dan uji lab MRL/KT-10 Barantin membutuhkan beberapa hari.
+              </p>
+            </div>
+            <div class="note-box">
+              <div class="note-title">Kejujuran Batas Model (Dialek &amp; OOS 16,7%)</div>
+              <p>
+                Pada uji stres (n = 8), satu kueri dialek Jawa ditolak aman via <em>ABSTAIN</em>, sementara 2 dari 12 kueri
+                OOS (kurs Riyal Arab Saudi &amp; tarif tol kontainer) masih lolos karena menyebut nama negara tujuan.
+                Fase 2 menambahkan filter entitas non-regulasi (kurs/tarif) untuk menekan OOS di bawah 5%.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pane mb-24">
+        <div class="pane-header">
+          <span class="pane-title">2. Uji Statistik Pemasok Beras Indonesia: 6 Lumbung Padi Utama (BPS)</span>
+          <span class="mono-meta">Chi-Square Pareto = 58,14 (p &lt; 0,0001) &middot; Gini = 0,555</span>
+        </div>
+        <div class="pane-body">
+          <div id="svg-supplier-chart" class="chart-wrap"></div>
+          <div class="table-wrap mt-16">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Provinsi Lumbung Padi (BPS Angka Tetap 2024)</th>
+                  <th>Kawasan</th>
+                  <th class="num">Produksi Beras (Juta Ton)</th>
+                  <th class="num">Pangsa Nasional (%)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Jawa Timur</td><td>Jawa</td><td class="num">5,353</td><td class="num">17,48%</td></tr>
+                <tr><td>Jawa Tengah</td><td>Jawa</td><td class="num">5,113</td><td class="num">16,70%</td></tr>
+                <tr><td>Jawa Barat</td><td>Jawa</td><td class="num">4,982</td><td class="num">16,27%</td></tr>
+                <tr><td>Sulawesi Selatan</td><td>Luar Jawa</td><td class="num">2,765</td><td class="num">9,03%</td></tr>
+                <tr><td>Sumatera Selatan</td><td>Luar Jawa</td><td class="num">1,671</td><td class="num">5,46%</td></tr>
+                <tr><td>Lampung</td><td>Luar Jawa</td><td class="num">1,605</td><td class="num">5,24%</td></tr>
+                <tr class="row-featured">
+                  <td><strong>Total 6 Lumbung Padi Utama (vs 28 Provinsi Lain)</strong></td>
+                  <td><strong>Jawa Top-3 = 50,45%</strong></td>
+                  <td class="num"><strong>21,489</strong></td>
+                  <td class="num"><strong>70,18%</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="disclaimer-line">
+            <strong>Konteks 2025-2026:</strong> Produksi beras nasional melonjak +13,29% menjadi <strong>34,69 juta ton</strong> pada 2025
+            dan 25,28 juta ton pada Jan-Agt 2026. Konsentrasi statistik 70,18% pada 6 provinsi (<code class="mono">p = 2,44e-14</code>)
+            memvalidasi penempatan 10 RMU pilot di sentra utama.
+          </p>
+        </div>
+      </div>
+
+      <div class="pane">
+        <div class="pane-header">
+          <span class="pane-title">3. Simulator Sensitivitas Biaya Pilot 10 RMU (Proyeksi DCF 3 Tahun, r = 8%)</span>
+          <span class="mono-meta">Basis: CAPEX Rp72,0 jt &middot; OPEX Rp74,0 jt/thn</span>
+        </div>
+        <div class="pane-body">
+          <div class="sim-layout">
+            <div class="sim-controls">
+              <div class="slider-field">
+                <div class="slider-top">
+                  <label for="sl-rmus">Jumlah RMU / Koperasi Pilot (50 pelaku/RMU)</label>
+                  <output id="val-rmus" class="mono-val">10 RMU</output>
+                </div>
+                <input type="range" id="sl-rmus" min="5" max="30" step="1" value="10" />
+              </div>
+              <div class="slider-field">
+                <div class="slider-top">
+                  <label for="sl-conv">Asumsi Biaya Pendampingan Mutu Konvensional/RMU/Thn</label>
+                  <output id="val-conv" class="mono-val">Rp24.000.000</output>
+                </div>
+                <input type="range" id="sl-conv" min="12000000" max="36000000" step="1000000" value="24000000" />
+              </div>
+              <div class="slider-field">
+                <div class="slider-top">
+                  <label for="sl-adopt">Tingkat Adopsi Aktif RMU</label>
+                  <output id="val-adopt" class="mono-val">75%</output>
+                </div>
+                <input type="range" id="sl-adopt" min="40" max="95" step="5" value="75" />
+              </div>
+              <div class="slider-field">
+                <div class="slider-top">
+                  <label for="sl-opex">Faktor Eskalasi OPEX Tahunan</label>
+                  <output id="val-opex" class="mono-val">1,00x</output>
+                </div>
+                <input type="range" id="sl-opex" min="0.85" max="1.35" step="0.05" value="1.00" />
+              </div>
+              <div class="btn-row mt-12">
+                <button type="button" class="btn btn-ghost btn-sm" id="sc-pesimis">Pesimis (BCR 0,59)</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="sc-moderat">Moderat (BCR 1,58)</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="sc-optimis">Optimis (BCR 2,78)</button>
+              </div>
+            </div>
+            <div class="sim-output"><div id="econ-output"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: CONSUMERS QR PASSPORT & B2B2G REVENUE -->
+    <section id="tab-market" class="panel" aria-labelledby="market-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="market-heading">Paspor QR Penikmat Beras Sehat/Organik &amp; Model Revenue B2B2G</h2>
+          <p class="section-desc">
+            Menghubungkan mutu giling RMU dengan kesediaan membayar konsumen beras organik dan tertelusur
+            (Grimm et al., 2023; Boonkong et al., 2023; Fang et al., 2024; Collart et al., 2025). Petani &amp; RMU kecil
+            tetap 100% gratis lewat subsidi silang B2B2G.
+          </p>
+        </div>
+      </div>
+
+      <div class="workbench-grid mb-24">
+        <div class="pane">
+          <div class="pane-header">
+            <span class="pane-title">A. Paspor Digital Farm-to-Table untuk Konsumen Beras</span>
+            <span class="mono-meta">Indikasi Geografis &amp; Uji Mutu</span>
+          </div>
+          <div class="pane-body">
+            <div class="group-label">Pilih Varietas Beras Unggulan Nusantara (Simulasi Pindai QR Kemasan)</div>
+            <div class="btn-row" style="margin-top:0; margin-bottom:16px;" id="origin-selector">
+              <button type="button" class="btn btn-primary btn-sm" data-origin="pandan">Pandan Wangi (Cianjur)</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-origin="adan">Adan Organik (Krayan)</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-origin="rojolele">Rojolele (Delanggu)</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-origin="tasik">Beras Merah Organik (Tasikmalaya)</button>
+            </div>
+            <div id="passport-preview"></div>
+          </div>
+        </div>
+
+        <div class="pane">
+          <div class="pane-header">
+            <span class="pane-title">B. Simulator Revenue Platform (B2B2G) &amp; Nilai Upgrade RMU</span>
+            <span class="mono-meta">Proyeksi Simulasi Awal</span>
+          </div>
+          <div class="pane-body">
+            <div class="btn-row" style="margin-top:0; margin-bottom:14px;">
+              <button type="button" class="btn btn-ghost btn-sm" id="rev-y1">Tahun 1 (10 RMU)</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="rev-y2">Tahun 2 (40 RMU)</button>
+              <button type="button" class="btn btn-primary btn-sm" id="rev-y3">Tahun 3 (100 RMU)</button>
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-top">
+                <label for="sl-b2b">Mitra Eksportir / Pengemas Ritel Berbayar (Rp3,0 jt/bln)</label>
+                <output id="val-b2b" class="mono-val">40 mitra</output>
+              </div>
+              <input type="range" id="sl-b2b" min="6" max="80" step="1" value="40" />
+            </div>
+            <div class="slider-field">
+              <div class="slider-top">
+                <label for="sl-b2g">Kontrak Lisensi B2G Bulog / Bapanas / CSR (Rp100 jt/thn)</label>
+                <output id="val-b2g" class="mono-val">6 kontrak</output>
+              </div>
+              <input type="range" id="sl-b2g" min="1" max="15" step="1" value="6" />
+            </div>
+            <div class="slider-field">
+              <div class="slider-top">
+                <label for="sl-qr">Kemasan Paspor QR Beras Premium/Organik (Rp1.500/pcs)</label>
+                <output id="val-qr" class="mono-val">200.000 kemasan</output>
+              </div>
+              <input type="range" id="sl-qr" min="20000" max="500000" step="10000" value="200000" />
+            </div>
+            <div class="slider-field">
+              <div class="slider-top">
+                <label for="sl-prem">Selisih Premi Upgrade Medium -&gt; Premium/Ekspor (Rp/kg)</label>
+                <output id="val-prem" class="mono-val">Rp2.500/kg</output>
+              </div>
+              <input type="range" id="sl-prem" min="1000" max="5000" step="250" value="2500" />
+            </div>
+            <div id="rev-output"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: CORPUS EXPLORER -->
+    <section id="tab-corpus" class="panel" aria-labelledby="corpus-heading">
+      <div class="section-head head-with-actions">
+        <div>
+          <h2 id="corpus-heading">Penjelajah 18 Klausul Standar Mutu &amp; Regulasi Ekspor Beras</h2>
+          <p class="section-desc">
+            Transparansi penuh basis pengetahuan yang digunakan mesin Hybrid-RAG: SNI 6128:2020, Codex CXS 198-1995,
+            SFDA Arab Saudi, MAQIS Malaysia, EU MRL/Organik, DA-BPI Filipina, GACC Tiongkok, dan Barantin KT-10.
+          </p>
+        </div>
+        <div class="corpus-filter-wrap">
+          <label for="corpus-filter" class="sr-only">Saring klausul</label>
+          <input type="search" id="corpus-filter" class="search-input" placeholder="Saring klausul (mis. broken, SFDA, MRL, GKG, KT-10)..." />
+        </div>
+      </div>
+
+      <div class="pane">
+        <div id="corpus-accordion" class="accordion-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>PANDU-PADI</strong> &middot; Tim Betelguese, President University (IT &amp; IRE)<br />
+        <span>Purwarupa pendukung naskah esai Insightnovation Essay Competition (IEC) ESCAPE UI 2026.</span>
+      </div>
+      <div class="footer-right">
+        <div>Data Global: USDA FAS (2025/26), FAO (2026) &amp; BPS (2025-2026)</div>
+        <div>Referensi Ilmiah: 100% Open Access &amp; Crossref Verified</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
