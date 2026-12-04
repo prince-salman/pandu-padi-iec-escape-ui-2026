@@ -6,7 +6,7 @@
   <title>PANDU-PADI | Purwarupa Intelijen Ekspor &amp; Kompetensi Mutu Beras Indonesia</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -54,7 +54,7 @@
             </div>
             <div>
               <dt>Ambang Kalibrasi</dt>
-              <dd class="mono">tau = 0,221 (5-fold CV)</dd>
+              <dd class="mono">&tau; = 0,221 (5-fold CV)</dd>
             </div>
           </dl>
         </aside>
@@ -109,10 +109,10 @@
     <section id="tab-global" class="panel active" aria-labelledby="global-heading">
       <div class="section-head head-with-actions">
         <div>
-          <h2 id="global-heading">Radar Konsumsi Beras Dunia, Peta Distribusi &amp; AI Quality-Match</h2>
+          <h2 id="global-heading">Radar Konsumsi Beras Dunia, Physical-Twin RMU &amp; AI Quality-Match</h2>
           <p class="section-desc">
             Memetakan negara importir beras utama dunia (USDA FAS 2025/26 &amp; FAO 2026), Top-5 negara pemasok beserta
-            harga FOB kompetitor, hingga pencocokan 6 parameter kualitas beras Indonesia melawan standar pasar tujuan.
+            harga FOB kompetitor, simulasi alur penggilingan RMU 60 FPS, dan pencocokan 6 parameter mutu beras Indonesia.
           </p>
         </div>
         <div class="quick-fill-row" id="market-selector" aria-label="Pilih Negara Tujuan">
@@ -121,6 +121,56 @@
           <button type="button" class="btn btn-ghost btn-sm" data-market="ph">Filipina (#1 Dunia)</button>
           <button type="button" class="btn btn-ghost btn-sm" data-market="eu">Uni Eropa (Organik)</button>
           <button type="button" class="btn btn-ghost btn-sm" data-market="cn">Tiongkok</button>
+        </div>
+      </div>
+
+      <!-- LIVE 60 FPS HARDWARE STUDIO PHYSICAL-TWIN PANEL -->
+      <div class="pane twin-pane mb-24">
+        <div class="pane-header">
+          <span class="pane-title">Simulasi Physical-Twin Pascapanen RMU &amp; Telemetri Quality-Match (60 FPS)</span>
+          <div class="twin-actions">
+            <button type="button" id="btn-auto-demo" class="btn btn-primary btn-sm btn-bib">
+              <span class="btn-bib-core">Demo Otomatis 1 Siklus</span>
+            </button>
+            <button type="button" id="btn-inject-fault" class="btn btn-ghost btn-sm">Injeksi Gangguan (Selepan 22% / OOS)</button>
+          </div>
+        </div>
+        <div class="pane-body twin-grid">
+          <div class="twin-canvas-box">
+            <canvas id="rmu-twin-canvas" width="760" height="220" aria-label="Skematik Animasi 60 FPS RMU ke Ekspor"></canvas>
+            <div class="twin-caption-bar">
+              <span class="mono" id="twin-cycle-status">STATUS: SIKLUS NORMAL &middot; GKG 13,8% &middot; BROKEN 4,6% &middot; LOLOS SNI PREMIUM &amp; SFDA</span>
+              <span class="mono" id="twin-fps-tag">60 FPS &middot; PROOF OF CONCEPT</span>
+            </div>
+          </div>
+          <div class="twin-telemetry">
+            <div class="telemetry-row">
+              <div class="tele-card">
+                <span class="tele-k">Kadar Air GKG</span>
+                <strong class="tele-v mono" id="tele-moist">13,8%</strong>
+                <span class="tele-sub">Target &le; 14,0%</span>
+              </div>
+              <div class="tele-card">
+                <span class="tele-k">Butir Patah (Broken)</span>
+                <strong class="tele-v mono" id="tele-broken">4,6%</strong>
+                <span class="tele-sub">Ekspor &le; 5,0%</span>
+              </div>
+              <div class="tele-card">
+                <span class="tele-k">Skor Bukti RAG (&tau;)</span>
+                <strong class="tele-v mono" id="tele-tau">0,902</strong>
+                <span class="tele-sub">Ambang &tau; = 0,221</span>
+              </div>
+              <div class="tele-card">
+                <span class="tele-k">Latensi Retrieval</span>
+                <strong class="tele-v mono" id="tele-lat">7,0 ms</strong>
+                <span class="tele-sub">Terpisah dari Uji Lab</span>
+              </div>
+            </div>
+            <div class="osc-wrap">
+              <div class="osc-label mono">JEJAK TELEMETRI REAL-TIME (KADAR AIR &amp; BROKEN %)</div>
+              <canvas id="rmu-osc-canvas" width="320" height="68" aria-label="Osiloskop Telemetri Mutu Beras"></canvas>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -205,7 +255,7 @@
           <h2 id="rag-heading">Meja Uji Hybrid-RAG Standar Mutu &amp; Regulasi Ekspor Beras</h2>
           <p class="section-desc">
             Menjalankan BM25 leksikal, TF-IDF kata/karakter, glosarium pascapanen RMU, <em>Reciprocal Rank Fusion</em> (RRF),
-            dan gerbang penolakan selektif (<code class="mono">tau = 0,221</code>) pada 18 klausul resmi langsung di peramban.
+            dan gerbang penolakan selektif (<code class="mono">&tau; = 0,221</code>) pada 18 klausul resmi langsung di peramban.
           </p>
         </div>
       </div>

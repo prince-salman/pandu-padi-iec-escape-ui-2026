@@ -1176,7 +1176,7 @@ document.getElementById("preset-rmu-ready").addEventListener("click", () => setD
 ["sl-rmus", "sl-conv", "sl-adopt", "sl-opex"].forEach(id => document.getElementById(id).addEventListener("input", updateEcon));
 document.getElementById("sc-pesimis").addEventListener("click", () => { document.getElementById("sl-rmus").value = 10; document.getElementById("sl-conv").value = 16000000; document.getElementById("sl-adopt").value = 50; document.getElementById("sl-opex").value = 1.25; updateEcon(); });
 document.getElementById("sc-moderat").addEventListener("click", () => { document.getElementById("sl-rmus").value = 10; document.getElementById("sl-conv").value = 24000000; document.getElementById("sl-adopt").value = 75; document.getElementById("sl-opex").value = 1.00; updateEcon(); });
-document.getElementById("sc-optimis").addEventListener("click", () => { document.getElementById("sl-rmus").value = 10; document.getElementById("sl-conv").value = 34000000; document.getElementById("sl-adopt").value = 90; document.getElementById("sl-opex").value = 0.95; updateEcon(); });
+document.getElementById("sc-optimis").addEventListener("click", () => { document.getElementById("sl-rmus").value = 10; document.getElementById("sl-conv").value = 36000000; document.getElementById("sl-adopt").value = 90; document.getElementById("sl-opex").value = 0.95; updateEcon(); });
 
 document.querySelectorAll("#origin-selector button").forEach(b => b.addEventListener("click", () => {
   document.querySelectorAll("#origin-selector button").forEach(x => { x.classList.toggle("btn-primary", x === b); x.classList.toggle("btn-ghost", x !== b); });
@@ -1208,3 +1208,244 @@ updateEcon();
 renderPassport("pandan");
 updateRevSim();
 renderCorpusAcc();
+
+// ==============================================================================
+// LIVE 60 FPS PHYSICAL-TWIN SCHEMATIC + 1-CLICK AUTO DEMO & FAULT INJECTION
+// ==============================================================================
+(function initRmuPhysicalTwin() {
+  const canvas = document.getElementById("rmu-twin-canvas");
+  const osc = document.getElementById("rmu-osc-canvas");
+  if (!canvas || !osc) return;
+  const ctx = canvas.getContext("2d");
+  const octx = osc.getContext("2d");
+
+  const state = {
+    fault: false,
+    demoRunning: false,
+    moist: 13.8,
+    broken: 4.6,
+    tau: 0.902,
+    lat: 7.0,
+    phase: 0,
+    stageIdx: 0,
+    histM: Array(48).fill(13.8),
+    histB: Array(48).fill(4.6),
+    particles: Array.from({ length: 24 }, (_, i) => ({
+      t: i / 24,
+      lane: (i % 3) - 1,
+      speed: 0.0026 + (i % 4) * 0.00035
+    }))
+  };
+
+  function syncTelemetryLabels() {
+    const mEl = document.getElementById("tele-moist");
+    const bEl = document.getElementById("tele-broken");
+    const tEl = document.getElementById("tele-tau");
+    const lEl = document.getElementById("tele-lat");
+    const sEl = document.getElementById("twin-cycle-status");
+    mEl.textContent = state.moist.toFixed(1).replace(".", ",") + "%";
+    bEl.textContent = state.broken.toFixed(1).replace(".", ",") + "%";
+    tEl.textContent = state.tau.toFixed(3).replace(".", ",");
+    lEl.textContent = state.lat.toFixed(1).replace(".", ",") + " ms";
+    mEl.classList.toggle("is-fault", state.fault);
+    bEl.classList.toggle("is-fault", state.fault);
+    tEl.classList.toggle("is-fault", state.fault);
+    sEl.textContent = state.fault
+      ? "STATUS: GANGGUAN TERDETEKSI (SELEPAN 22% / OOS) -> GATE ABSTAIN & ESKALASI PENYULUH"
+      : "STATUS: SIKLUS NORMAL · GKG 13,8% · BROKEN 4,6% · LOLOS SNI PREMIUM & SFDA";
+  }
+
+  const nodes = [
+    { x: 34, y: 58, w: 128, h: 98, code: "STG-01", title: "Pengering GKG", sub: "Box Dryer 43 C" },
+    { x: 214, y: 58, w: 132, h: 98, code: "STG-02", title: "RMU + Color Sorter", sub: "Sortasi Optik" },
+    { x: 398, y: 58, w: 146, h: 98, code: "STG-03", title: "AI Quality-Match", sub: "Hybrid-RAG Gate" },
+    { x: 596, y: 58, w: 132, h: 98, code: "STG-04", title: "Lot Ekspor & QR", sub: "KT-10 / SFDA" }
+  ];
+
+  function drawTwin() {
+    state.phase += 0.035;
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "#fbfaf7";
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle millimeter grid
+    ctx.strokeStyle = "#efece5";
+    ctx.lineWidth = 1;
+    for (let x = 20; x < W; x += 24) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+    }
+    for (let y = 20; y < H; y += 24) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+
+    // Precision bus line connecting nodes
+    ctx.strokeStyle = state.fault ? "#a16207" : "#2a5745";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(162, 107);
+    ctx.lineTo(596, 107);
+    ctx.stroke();
+
+    // Animated grain flow pulses along pipeline
+    state.particles.forEach(p => {
+      p.t = (p.t + p.speed) % 1;
+      const px = 162 + p.t * (596 - 162);
+      const py = 107 + p.lane * 5;
+      ctx.fillStyle = state.fault && px > 398 ? "#9a3412" : "#2a5745";
+      ctx.fillRect(px - 2.5, py - 1.5, 5, 3);
+    });
+
+    // Draw 4 hardware-studio precision modules
+    nodes.forEach((n, idx) => {
+      const isAlert = state.fault && idx >= 1;
+      // Outer bezel
+      ctx.fillStyle = "#efece5";
+      ctx.fillRect(n.x - 3, n.y - 3, n.w + 6, n.h + 6);
+      // Inner core
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(n.x, n.y, n.w, n.h);
+      ctx.strokeStyle = isAlert ? "#9a3412" : "#141413";
+      ctx.lineWidth = idx === 2 ? 1.6 : 1.1;
+      ctx.strokeRect(n.x, n.y, n.w, n.h);
+
+      // Header strip
+      ctx.fillStyle = isAlert ? "#fbf7ef" : "#f2efe9";
+      ctx.fillRect(n.x + 1, n.y + 1, n.w - 2, 22);
+      ctx.fillStyle = isAlert ? "#7c4a12" : "#2a5745";
+      ctx.font = "600 10px 'JetBrains Mono', monospace";
+      ctx.fillText(n.code, n.x + 8, n.y + 15);
+
+      // Status LED dot (subtle pulse)
+      const pulse = 0.55 + 0.45 * Math.sin(state.phase * 2 + idx);
+      ctx.fillStyle = isAlert ? `rgba(154,52,18,${pulse})` : `rgba(42,87,69,${pulse})`;
+      ctx.beginPath();
+      ctx.arc(n.x + n.w - 11, n.y + 12, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Titles & dynamic readout
+      ctx.fillStyle = "#141413";
+      ctx.font = "600 12px 'DM Sans', sans-serif";
+      ctx.fillText(n.title, n.x + 8, n.y + 42);
+      ctx.fillStyle = "#6e6c66";
+      ctx.font = "400 10.5px 'DM Sans', sans-serif";
+      ctx.fillText(n.sub, n.x + 8, n.y + 58);
+
+      let metricTxt = "";
+      if (idx === 0) metricTxt = `Air: ${state.moist.toFixed(1)}%`;
+      if (idx === 1) metricTxt = `Patah: ${state.broken.toFixed(1)}%`;
+      if (idx === 2) metricTxt = state.fault ? "ABSTAIN (tau<0,22)" : `Bukti: ${state.tau.toFixed(2)}`;
+      if (idx === 3) metricTxt = state.fault ? "HOLD / ESKALASI" : "READY EXPORT";
+
+      ctx.fillStyle = isAlert ? "#7c4a12" : "#2a5745";
+      ctx.font = "600 10.5px 'JetBrains Mono', monospace";
+      ctx.fillText(metricTxt, n.x + 8, n.y + 82);
+    });
+
+    // Top telemetry header inside schematic
+    ctx.fillStyle = "#6e6c66";
+    ctx.font = "500 10.5px 'JetBrains Mono', monospace";
+    ctx.fillText("PANDU-PADI // SKEMATIK ALUR MUTU PASCAPANEN RMU -> GERBANG HYBRID-RAG -> EKSPOR", 34, 30);
+
+    // Bottom axis scale note
+    ctx.fillStyle = "#6e6c66";
+    ctx.font = "400 10px 'JetBrains Mono', monospace";
+    ctx.fillText("Basis Rancangan: SNI 6128:2020 Premium & Codex CXS 198-1995 | Simulasi Awal (Bukan Sensor Pabrik Aktual)", 34, 192);
+
+    // Update oscilloscope buffer every ~12 frames
+    if (Math.floor(state.phase * 10) % 4 === 0) {
+      const jitterM = (Math.sin(state.phase * 1.7) * 0.15);
+      const jitterB = (Math.cos(state.phase * 1.3) * 0.2);
+      state.histM.push(state.moist + jitterM); state.histM.shift();
+      state.histB.push(state.broken + jitterB); state.histB.shift();
+      drawOsc();
+    }
+
+    requestAnimationFrame(drawTwin);
+  }
+
+  function drawOsc() {
+    const W = osc.width, H = osc.height;
+    octx.clearRect(0, 0, W, H);
+    octx.fillStyle = "#ffffff";
+    octx.fillRect(0, 0, W, H);
+
+    // Threshold horizontal guideline (5% broken / 14% moisture scaled)
+    octx.strokeStyle = "#e3dfd6";
+    octx.setLineDash([3, 3]);
+    octx.beginPath(); octx.moveTo(0, H * 0.45); octx.lineTo(W, H * 0.45); octx.stroke();
+    octx.setLineDash([]);
+
+    // Moisture trace
+    octx.strokeStyle = "#2a5745";
+    octx.lineWidth = 1.5;
+    octx.beginPath();
+    state.histM.forEach((v, i) => {
+      const x = (i / (state.histM.length - 1)) * W;
+      const y = H - Math.min(Math.max((v - 10) / 10, 0.08), 0.92) * H;
+      if (i === 0) octx.moveTo(x, y); else octx.lineTo(x, y);
+    });
+    octx.stroke();
+
+    // Broken % trace
+    octx.strokeStyle = state.fault ? "#9a3412" : "#6e6c66";
+    octx.lineWidth = 1.3;
+    octx.beginPath();
+    state.histB.forEach((v, i) => {
+      const x = (i / (state.histB.length - 1)) * W;
+      const y = H - Math.min(Math.max(v / 26, 0.08), 0.92) * H;
+      if (i === 0) octx.moveTo(x, y); else octx.lineTo(x, y);
+    });
+    octx.stroke();
+  }
+
+  document.getElementById("btn-inject-fault").addEventListener("click", () => {
+    state.fault = !state.fault;
+    if (state.fault) {
+      state.moist = 16.4; state.broken = 22.1; state.tau = 0.142; state.lat = 7.4;
+      selectIndoProduct("selepan_g3");
+      document.getElementById("btn-inject-fault").textContent = "Pulihkan Siklus Normal (RMU Premium)";
+    } else {
+      state.moist = 13.8; state.broken = 4.6; state.tau = 0.902; state.lat = 7.0;
+      selectIndoProduct("prem_5b");
+      document.getElementById("btn-inject-fault").textContent = "Injeksi Gangguan (Selepan 22% / OOS)";
+    }
+    syncTelemetryLabels();
+  });
+
+  document.getElementById("btn-auto-demo").addEventListener("click", () => {
+    if (state.demoRunning) return;
+    state.demoRunning = true;
+    const lbl = document.querySelector("#btn-auto-demo .btn-bib-core");
+    lbl.textContent = "Demo Berjalan (1/3)...";
+    state.fault = false; state.moist = 13.8; state.broken = 4.6; state.tau = 0.902;
+    syncTelemetryLabels();
+    selectGlobalMarket("sa"); selectIndoProduct("prem_5b");
+
+    setTimeout(() => {
+      lbl.textContent = "Demo Berjalan (2/3)...";
+      state.moist = 13.4; state.broken = 3.8; state.tau = 0.919;
+      syncTelemetryLabels();
+      selectGlobalMarket("eu"); selectIndoProduct("org_ig");
+    }, 1600);
+
+    setTimeout(() => {
+      lbl.textContent = "Demo Berjalan (3/3)...";
+      state.fault = true; state.moist = 16.4; state.broken = 22.1; state.tau = 0.142;
+      syncTelemetryLabels();
+      selectIndoProduct("selepan_g3");
+    }, 3200);
+
+    setTimeout(() => {
+      state.fault = false; state.moist = 13.8; state.broken = 4.6; state.tau = 0.902;
+      syncTelemetryLabels();
+      selectGlobalMarket("sa"); selectIndoProduct("prem_5b");
+      lbl.textContent = "Demo Otomatis 1 Siklus";
+      state.demoRunning = false;
+    }, 4900);
+  });
+
+  syncTelemetryLabels();
+  drawOsc();
+  requestAnimationFrame(drawTwin);
+})();
